@@ -4,13 +4,10 @@ import com.api.logs.dto.ApiResponse;
 import com.api.logs.dto.LogRequest;
 import com.api.logs.model.Log;
 import com.api.logs.service.LogService;
-import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/logs")
@@ -22,9 +19,15 @@ public class LogController {
         this.logService = logService;
     }
 
+    @GetMapping("/{orderID}")
+    public ResponseEntity<ApiResponse<List<Log>>> getLogsByID(@PathVariable Long orderID){
+        List<Log> logs = this.logService.getLogsByOrderID(orderID);
+        return ResponseEntity.ok(ApiResponse.success("Logs retrieved successfully!", logs));
+    }
+
     @PostMapping
     public ResponseEntity<ApiResponse<Log>> saveLog(@RequestBody LogRequest request){
-        Log logSaved = this.logService.saveLog(request.getEvent(), request.getMessage());
+        Log logSaved = this.logService.saveLog(request.getEvent(), request.getMessage(), request.getOrderID());
         return ResponseEntity.ok(ApiResponse.success("Log "+logSaved.getEvent()+" saved with success!", logSaved));
     }
 }

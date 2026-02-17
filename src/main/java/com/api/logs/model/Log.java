@@ -1,6 +1,7 @@
 package com.api.logs.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -18,6 +19,6 @@ public class Log {
 
     private String message;
 
-
+    private Long orderID;
 
 }
